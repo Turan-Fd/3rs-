@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>IT25 | Əsas Səhifə</title>
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+
+<body>
+	<div class="loader" id="loader">
+		IT25
+	</div>
+	<script>
+		const loader = document.getElementById("loader");
+
+		// Həm səhifənin yüklənməsini, həm də 3 saniyəni gözləyir
+		const minTime = new Promise(resolve => setTimeout(resolve, 1000));
+		const pageLoad = new Promise(resolve => window.addEventListener("load", resolve));
+
+		Promise.all([minTime, pageLoad]).then(() => {
+			loader.style.display = "none";
+		});
+	</script>
+	<div class="all-body">
+		<div class="left">
+			<div class="logo">IT25</div>
+			<div class="logoexh">IT</div>
+			<!-- Menu start -->
+			<div class="menu">
+				<div class="menu-item" onclick="location.replace('index.html')">
+					<div class="menu-item-logo"><i class="fa-solid fa-house"></i></div>
+					<div class="menu-item-word">Əsas Səhifə</div>
+				</div>
+				<div class="menu-item" onclick="alert('Bu bölmə konstruksiya altındadır (;')">
+					<div class="menu-item-logo"><i class="fa-solid fa-magnifying-glass"></i></div>
+					<div class="menu-item-word">Kəşf et</div>
+				</div>
+				<div class="menu-item" onclick="alert('Bu bölmə konstruksiya altındadır (;')">
+					<div class="menu-item-logo"><i class="fa-solid fa-bell"></i></div>
+					<div class="menu-item-word">Bildirimlər</div>
+				</div>
+				<div class="menu-item" onclick="alert('Bu bölmə adminlər üçündür (;')">
+					<div class="menu-item-logo"><i class="fa-brands fa-black-tie fa-fade"></i></div>
+					<div class="menu-item-word">Admin</div>
+				</div>
+			</div>
+			<!-- Menu end -->
+			<!-- Profile start -->
+			<!-- Profile end -->
+		</div>
+		<!-- Left end -->
+		<!-- Mid start -->
+		<div class="mid">
+			<div class="user-topic">
+				<div class="selection">
+					<div class="discovery x">Kəşf et</div>
+					<div class="following">Tutoriallar</div>
+				</div>
+			</div>
+			<!-- User topic end -->
+			<div class="feeds" style="margin-bottom: 20px;">
+			</div>
+		</div>
+		<!-- Mid end -->
+		<div class="right">
+			<div class="as-s" style="gap: 10px;">
+				<i class="fa-solid fa-magnifying-glass" style="margin-left: 5px;"></i>
+				<input type="search" name="" placeholder="Axtar">
+			</div>
+			<div class="banner">
+				<img src="images/2d5a6905-62ba-4905-8f29-1d360c13cf12.png">
+			</div>
+			<div class="wh">
+				<div class="whh">
+					Teqlər
+				</div>
+				<div class="trends">
+					<div class="trend">#ATU</div>
+					<div class="trend">#IT</div>
+					<div class="trend">#IT25A2</div>
+					<div class="trend">#IT25A1</div>
+					<div class="trend">#PATOKKK</div>
+					<div class="trend">#AYTİŞNİKLƏR</div>
+					<div class="trend">#AI</div>
+				</div>
+			</div>
+			<div class="weather-box">
+				<div class="wbh" style="gap: 10px;"><i style="margin-right: 5px;" class="fa-solid fa-cloud"></i>Hava
+				</div>
+				<p>Gəncə, AZE</p>
+				<h3>+17°C ☀️</h3>
+			</div>
+
+		</div>
+	</div>
+	<script type="text/javascript">
+		const textarea = document.getElementById("autoTextarea");
+
+		textarea.addEventListener("input", function () {
+			this.style.height = "auto"; // sıfırla
+			this.style.height = this.scrollHeight + "px"; // mətnə uyğun hündürlük ver
+		});
+		function out() {
+			localStorage.removeItem("loggedInUser");
+
+			// login səhifəsinə yönləndir
+			window.location.href = "login.html";
+		}
+	</script>
+	async function loadPosts() {
+	let files = await fetch('/_posts').then(r => r.text());
+	let jsonFiles = [...files.matchAll(/href="(.*?)"/g)]
+	.filter(f => f[1].endsWith(".json"));
+
+	let posts = [];
+	for (let f of jsonFiles) {
+	let data = await fetch(f[1]).then(r => r.json());
+	posts.push(data);
+	}
+
+	posts.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+	document.querySelector("#feed").innerHTML = posts.map(p => `
+	<div class="post">
+		<p>${p.body}</p>
+		${p.image ? `<img src="${p.image}">` : ""}
+	</div>
+	`).join("");
+	}
+
+	loadPosts();
+
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_library:
+  name: cloudinary
+  config:
+    cloud_name: "dqf9znnpp"
+    api_key: "831685735477777"
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "posts"
+    label: "Postlar"
+    folder: "_posts"
+    create: true
+    format: json
+    slug: "{{slug}}"
+    fields:
+      - { label: "Basliq", name: "title", widget: "string" }
+      - { label: "Metn", name: "body", widget: "text" }
+      - { label: "Şəkil", name: "image", widget: "image" }
+      - { label: "Tarix", name: "date", widget: "datetime" }
+
+  - name: "notifications"
+    label: "Bildirişlər"
+    folder: "_notifications"
+    create: true
+    format: json
+    slug: "{{slug}}"
+    fields:
+      - { label: "Başlıq", name: "title", widget: "string" }
+      - { label: "Mesaj", name: "message", widget: "text" }
+      - { label: "Tarix", name: "date", widget: "datetime" }
